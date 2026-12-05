@@ -37,21 +37,64 @@
         {{ my_chart | safe }}
     </div>
 
-    <!-- Detailed Static Description -->
+    <!-- Fulfillment Description -->
     <div class="chart-description" style="max-width: 800px; margin: 20px auto; line-height: 1.6; font-size: 15px; color: #333;">
         <p>
-            <strong>Visualization Overview &amp; Methodology:</strong> 
-            This chart tracks fulfillment performance across the Brazilian marketplace by evaluating Service Level Agreement (SLA) adherence for completed customer orders. To assess operational reliability, each order's actual delivery timestamp (<code>order_delivered_customer_date</code>) is systematically compared against the estimated delivery window (<code>order_estimated_delivery_date</code>) promised to the buyer at checkout. Orders delivered on or before this target date are classified as <strong>On Time</strong>, whereas packages delivered past the estimated date are categorized as a <strong>Late (Breach)</strong>.
+            <strong>Visualization Overview &amp; Methodology:</strong>
+            This chart tracks fulfillment performance across the Brazilian
+            marketplace by evaluating Service Level Agreement (SLA) adherence
+            for completed customer orders. To assess operational reliability,
+            each order's actual delivery timestamp
+            (<code>order_delivered_customer_date</code>) is systematically
+            compared against the estimated delivery window
+            (<code>order_estimated_delivery_date</code>) promised to the buyer
+            at checkout. Orders delivered on or before this target date are
+            classified as <strong>On Time</strong>, whereas packages delivered
+            past the estimated date are categorized as a
+            <strong>Late (Breach)</strong>.
         </p>
         <p>
-            <strong>Operational Context:</strong> 
-            Across the dataset, delivery performance maintains an on-time fulfillment rate exceeding 90% across both active operational years. However, switching between the 2017 and 2018 views highlights an emerging bottleneck: on-time deliveries slightly declined from 93.4% in 2017 down to 90.6% in 2018, driving late breaches up from 6.63% to 9.37%. Tracking this metric provides logistics teams and platform managers with an early warning system to evaluate whether delivery delays stem from aggressive checkout estimates, seller dispatch latency, or regional carrier bottlenecks.
+            <strong>Operational Context:</strong>
+            Across the dataset, delivery performance maintains an on-time
+            fulfillment rate exceeding 90% across both active operational
+            years. However, switching between the 2017 and 2018 views
+            highlights an emerging bottleneck: on-time deliveries slightly
+            declined from 93.4% in 2017 down to 90.6% in 2018, driving late
+            breaches up from 6.63% to 9.37%. Tracking this metric provides
+            logistics teams and platform managers with an early warning
+            system to evaluate whether delivery delays stem from aggressive
+            checkout estimates, seller dispatch latency, or regional carrier
+            bottlenecks.
         </p>
     </div>
 
     <!-- Monthly Merchandise Sales -->
     <div class="chart-container">
         {{ sales_chart | safe }}
+    </div>
+
+    <!-- Monthly Sales Description -->
+    <div class="chart-description" style="max-width: 800px; margin: 20px auto; line-height: 1.6; font-size: 15px; color: #333;">
+        <p>
+            <strong>Visualization Overview and Methodology</strong><br>
+            This chart shows monthly merchandise sales for delivered orders
+            during the selected year. Orders are joined to their individual
+            items using <code>order_id</code> and grouped by purchase month.
+            Total sales are calculated by adding item prices in Brazilian
+            reais (R$), excluding freight. Hovering over each bar displays
+            monthly sales and units sold, with each order-item row counted
+            as one unit.
+        </p>
+        <p>
+            <strong>Sales Trends and Interpretation</strong><br>
+            November had the highest monthly sales in 2017 at approximately
+            R$987,765, while May led 2018 at approximately R$977,545.
+            Comparing sales with units sold helps identify whether higher
+            sales reflect greater purchasing volume or differences in item
+            prices. The 2018 delivered-order purchase records end during
+            August, so the chart covers a shorter period than 2017.
+            These trends can help inform inventory and staffing discussions.
+        </p>
     </div>
 
     <!-- Product Category Orders -->
