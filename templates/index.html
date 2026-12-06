@@ -101,6 +101,29 @@
     <div class="chart-container">
         {{ category_chart | safe }}
     </div>
+    <!-- Product Category Description -->
+    <div class="chart-description" style="max-width: 800px; margin: 20px auto; line-height: 1.6; font-size: 15px; color: #333;">
+       <p>
+           <strong>Visualization Overview and Methodology</strong><br>
+           This chart shows the top 10 product categories based on the number
+           of unique orders placed during the selected year. Order data is
+           joined with order-item data using <code>order_id</code>, and order
+           items are connected to product information using
+           <code>product_id</code>. Because one order can contain multiple
+           items, unique orders are counted for each category rather than
+           counting every item as a separate order.
+       </p>
 
+       <p>
+           <strong>Category Trends and Interpretation</strong><br>
+           Bed Bath Table had the highest number of orders in 2017 with
+           4,503 orders, followed by Sports Leisure and Health Beauty.
+           In 2018, Health Beauty became the leading category with 5,402
+           orders, while Bed Bath Table ranked second with 4,909.
+           Comparing these rankings helps show how customer demand across
+           product categories changed between the two years and can help
+           identify categories with consistently high order activity.
+       </p>
+    </div>
 </body>
 </html>
